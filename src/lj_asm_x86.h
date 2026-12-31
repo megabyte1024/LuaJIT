@@ -2110,6 +2110,7 @@ static void asm_intarith(ASMState *as, IRIns *ir, x86Arith xa)
     if ((*q & 15) < 14) {
       if ((*q & 15) >= 12) *q -= 4;  /* L <->S, NL <-> NS */
       as->flagmcp = NULL;
+      as->flagslive = 1;
       as->mcp = p;
     }  /* else: cannot transform LE/NLE to cc without use of OF. */
   }
@@ -2134,6 +2135,7 @@ static void asm_intarith(ASMState *as, IRIns *ir, x86Arith xa)
       emit_mrm(as, XO_ARITH(xa), REX_64IR(ir, dest), right);
     else
       emit_gri(as, XG_ARITHi(xa), REX_64IR(ir, dest), k);
+    as->flagslive = 0;
   } else if (ra_hasreg(right)) {  /* IMUL r, mrm. */
     emit_mrm(as, XO_IMUL, REX_64IR(ir, dest), right);
   } else {  /* IMUL r, r, k. */

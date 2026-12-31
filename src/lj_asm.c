@@ -91,6 +91,7 @@ typedef struct ASMState {
   MCode *mctoporig;	/* Original top of generated MCode. */
   MCode *mcloop;	/* Pointer to loop MCode (or NULL). */
   MCode *invmcp;	/* Points to invertible loop branch (or NULL). */
+  int flagslive;	/* Pending jcc needs flags of ins. to be emitted. */
   MCode *flagmcp;	/* Pending opportunity to merge flag setting ins. */
   MCode *realign;	/* Realign loop if not NULL. */
   MCode *mctail;	/* Tail of trace before stack adjust + jmp. */
@@ -2554,6 +2555,7 @@ void lj_asm_trace(jit_State *J, GCtrace *T)
     asm_tail_prep(as, T->link);
     as->mcloop = NULL;
     as->flagmcp = NULL;
+    as->flagslive = 0;
     as->topslot = 0;
     as->gcsteps = 0;
     as->sectref = as->loopref;
